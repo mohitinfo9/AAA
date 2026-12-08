@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfoLookup — Intelligence Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- TOP LEFT INSTAGRAM PROFILE -->
+  <div class="insta-profile" id="instaProfile">
+    <div class="insta-avatar">
+      <img src="https://images.unsplash.com/photo-1614283233556-f35b0c801ef1?q=80&w=200&auto=format&fit=crop" alt="Profile" />
+    </div>
+    <div class="insta-username">@shinigami.voidx</div>
+  </div>
+
+  <!-- INSTAGRAM MODAL -->
+  <div class="modal-overlay" id="instaModal">
+    <div class="insta-card">
+      <button class="close-modal" id="closeModal">×</button>
+      <div class="card-avatar">
+        <img src="https://images.unsplash.com/photo-1614283233556-f35b0c801ef1?q=80&w=200&auto=format&fit=crop" alt="Profile" />
+      </div>
+      <h2 class="card-username">shinigami.voidx</h2>
+      <p class="card-name">ᴍᴏʜɪᴛ ١٥٧٤♡</p>
+      <p class="card-bio">𝑆𝑡𝑎𝑦 𝑚𝑦𝑠𝑡𝑒𝑟𝑖𝑜𝑢𝑠, 𝑙𝑒𝑡 𝑡ℎ𝑒𝑚 𝑔𝑢𝑒𝑠𝑠. 🕸️</p>
+      <div class="card-owner">Owner: MOHIT</div>
+      <a href="https://www.instagram.com/shinigami.voidx?igsh=OXRnNXhvd2t6cGFn" target="_blank" class="open-btn">OPEN</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="bracket">[</span>
+      <span class="glitch" data-text="INFOLOOKUP">INFOLOOKUP</span>
+      <span class="bracket">]</span>
+    </div>
+    <div class="subtitle">SECURE · INTELLIGENCE · DASHBOARD</div>
+    <div class="status-bar">
+      <span class="dot"></span> SYSTEM ONLINE
+    </div>
+  </header>
+
+  <main class="dashboard" id="dashboard">
+    <div class="grid">
+      <!-- Existing Info Buttons -->
+      <button class="module-btn" data-module="number"><div class="label">NUMBER INFO</div></button>
+      <button class="module-btn" data-module="aadhar"><div class="label">AADHAR INFO</div></button>
+      <button class="module-btn" data-module="pan"><div class="label">PAN INFO</div></button>
+      <button class="module-btn" data-module="pangst"><div class="label">PAN TO GSTIN</div></button>
+      <button class="module-btn" data-module="gstbasic"><div class="label">GSTIN BASIC</div></button>
+      
+      <!-- NAYA BOMBER BUTTON -->
+      <button class="module-btn bomber-btn" data-module="bomber"><div class="label">BOMBER ATTACK</div></button>
+    </div>
+  </main>
+
+  <!-- Lookup Interface (Info) -->
+  <section class="lookup-panel" id="lookupPanel">
+    <div class="panel-header">
+      <button class="back-btn" id="backBtn">← BACK</button>
+      <h2 id="moduleTitle">MODULE</h2>
+    </div>
+
+    <div class="input-area">
+      <label id="inputLabel">Enter Details</label>
+      <input type="text" id="queryInput" placeholder="Type here..." autocomplete="off" />
+      <button class="fetch-btn" id="fetchBtn">GET INFO</button>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <span>FETCHING DATA...</span>
+    </div>
+
+    <div class="result-area" id="resultArea" style="display: none;">
+      <div class="terminal-header">
+        <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
+        <span class="term-title">OUTPUT.log</span>
+      </div>
+      <pre id="resultBox" class="result-box"></pre>
+      <div class="action-buttons" id="actionButtons">
+        <button class="act-btn download-btn" id="downloadBtn">DOWNLOAD</button>
+        <button class="act-btn share-btn" id="shareBtn">SHARE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bomber Interface (Naya) -->
+  <section class="lookup-panel" id="bomberPanel">
+    <div class="panel-header">
+      <button class="back-btn" id="bomberBackBtn">← BACK</button>
+      <h2>BOMBER ATTACK</h2>
+    </div>
+
+    <div class="input-area">
+      <label>Enter Mobile Number</label>
+      <input type="text" id="bomberNumber" placeholder="e.g. 9876543210" autocomplete="off" />
+      
+      <button class="fetch-btn" id="bomberStartBtn">ATTACK START</button>
+      
+      <!-- Time Selection (Only visible before attack) -->
+      <div class="time-selection" id="timeSelection" style="display: none; margin-top: 15px;">
+        <label style="font-size: 0.8rem; color: var(--text-dim);">Select Duration:</label>
+        <div class="time-grid">
+          <button class="time-btn" data-time="3600000">1h</button>
+          <button class="time-btn" data-time="14400000">4h</button>
+          <button class="time-btn" data-time="43200000">12h</button>
+          <button class="time-btn" data-time="86400000">24h</button>
+          <button class="time-btn" data-time="172800000">2day</button>
+          <button class="time-btn" data-time="432000000">5day</button>
+        </div>
+      </div>
+
+      <!-- Live Attack Status & Stop -->
+      <div class="attack-status" id="attackStatus" style="display: none; margin-top: 15px;">
+         <p>Time Remaining: <span id="timeRemaining" style="color: var(--accent); font-weight: bold;">00:00:00</span></p>
+         <button class="stop-btn" id="stopAttackBtn" style="display: none;">STOP ATTACK</button>
+      </div>
+    </div>
+
+    <div class="loader" id="bomberLoader">
+      <div class="spinner"></div>
+      <span>ATTACK IN PROGRESS...</span>
+    </div>
+
+    <!-- Bomber Result Box -->
+    <div class="result-area" id="bomberResultArea" style="display: none;">
+      <div class="terminal-header">
+        <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
+        <span class="term-title">ATTACK_LOG.log</span>
+      </div>
+      <pre id="bomberResultBox" class="result-box"></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2025 InfoLookup Intelligence System</span>
+    <span>|</span>
+    <span id="clock"></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
